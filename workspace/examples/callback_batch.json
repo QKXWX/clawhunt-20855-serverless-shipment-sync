@@ -1,0 +1,12 @@
+{
+  "Records": [
+    {
+      "messageId": "msg-demo-0001",
+      "body": "{\"event_id\": \"evt-demo-0001\", \"provider_event_id\": \"pe-demo-0001\", \"tracking_no\": \"SF1000000001\", \"carrier_code\": \"SF\", \"status\": \"delivered\", \"occurred_at\": \"2026-01-16T10:15:00+08:00\", \"signature\": \"fe995eea80ca5bf9a21b38b24feffa01d27d5a9299ef3603ef863365d59acb91\"}"
+    },
+    {
+      "messageId": "msg-demo-0002",
+      "body": "{\"event_id\": \"evt-demo-0002\", \"provider_event_id\": \"pe-demo-0002\", \"tracking_no\": \"SF1000000001\", \"carrier_code\": \"SF\", \"status\": \"in_transit\", \"occurred_at\": \"2026-01-15T08:30:00Z\", \"signature\": \"11f1db57b3a75c78a4a7758d651e82571a3586919dd8378f3cc46c75ea143839\"}"
+    }
+  ]
+}

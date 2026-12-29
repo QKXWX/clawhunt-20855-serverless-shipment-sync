@@ -1,0 +1,977 @@
+$ <python> scripts/verify_all.py
+[cwd: <repo>]
+=== [1/4] workspace basic tests ===
+command: <python> -m unittest discover -s workspace/tests -t workspace -v
+expected exit code: 0
+actual exit code: 0
+result: PASS
+--- captured stdout+stderr ---
+test_callback_response_structure (tests.test_basic.ShipmentSyncBasicTests.test_callback_response_structure) ... ok
+test_default_signing_secret_when_context_omits_it (tests.test_basic.ShipmentSyncBasicTests.test_default_signing_secret_when_context_omits_it) ... ok
+test_delivered_callback_updates_orders (tests.test_basic.ShipmentSyncBasicTests.test_delivered_callback_updates_orders) ... ok
+test_empty_batch_returns_zero_counters (tests.test_basic.ShipmentSyncBasicTests.test_empty_batch_returns_zero_counters) ... ok
+test_empty_batch_without_context (tests.test_basic.ShipmentSyncBasicTests.test_empty_batch_without_context) ... ok
+test_multiple_callbacks_preserve_order (tests.test_basic.ShipmentSyncBasicTests.test_multiple_callbacks_preserve_order) ... ok
+test_reconcile_single_page_summary (tests.test_basic.ShipmentSyncBasicTests.test_reconcile_single_page_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+--- end of output ---
+
+=== [2/4] workspace verifier (legacy expected to fail) ===
+command: <python> verifier/run.py --target workspace
+expected exit code: 1
+actual exit code: 1
+result: PASS
+--- captured stdout+stderr ---
+[verifier] target: <repo>\workspace
+[verifier] python: <python>
+[verifier] command: <python> -m unittest discover -s <repo>\verifier -t <repo>\verifier -p test_verifier.py -v
+test_already_exists_409_counts_success (test_verifier.ShipmentSyncVerifierTests.test_already_exists_409_counts_success) ... FAIL
+test_default_signing_secret_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_signing_secret_missing_or_none) ... FAIL
+test_default_store_when_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_store_when_missing_or_none) ... FAIL
+test_duplicate_across_calls (test_verifier.ShipmentSyncVerifierTests.test_duplicate_across_calls) ... FAIL
+test_duplicate_within_same_batch (test_verifier.ShipmentSyncVerifierTests.test_duplicate_within_same_batch) ... FAIL
+test_empty_batch (test_verifier.ShipmentSyncVerifierTests.test_empty_batch) ... ok
+test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) ... 
+  test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret='') ... FAIL
+  test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=123) ... FAIL
+  test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=b'secret') ... FAIL
+  test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=<object object at 0x0000027675FA89D0>) ... FAIL
+test_malformed_json_and_invalid_fields_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_malformed_json_and_invalid_fields_partial_failure) ... ERROR
+test_missing_orders_configuration_and_none_context (test_verifier.ShipmentSyncVerifierTests.test_missing_orders_configuration_and_none_context) ... ERROR
+test_mixed_batch_counters_and_failure_lists (test_verifier.ShipmentSyncVerifierTests.test_mixed_batch_counters_and_failure_lists) ... ERROR
+test_orders_429_and_5xx_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_429_and_5xx_are_retryable) ... FAIL
+test_orders_other_4xx_are_permanent (test_verifier.ShipmentSyncVerifierTests.test_orders_other_4xx_are_permanent) ... FAIL
+test_orders_transport_and_malformed_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_transport_and_malformed_are_retryable) ... ERROR
+test_permanent_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_permanent_failure_releases_claim_for_retry) ... FAIL
+test_random_mixed_batches_match_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_mixed_batches_match_oracle) ... ERROR
+test_random_reconcile_pagination_matches_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_reconcile_pagination_matches_oracle) ... FAIL
+test_reconcile_carrier_exception_propagates (test_verifier.ShipmentSyncVerifierTests.test_reconcile_carrier_exception_propagates) ... FAIL
+test_reconcile_default_page_size_and_context_validation (test_verifier.ShipmentSyncVerifierTests.test_reconcile_default_page_size_and_context_validation) ... FAIL
+test_reconcile_multi_page_follows_tokens (test_verifier.ShipmentSyncVerifierTests.test_reconcile_multi_page_follows_tokens) ... FAIL
+test_reconcile_single_page_and_normalization (test_verifier.ShipmentSyncVerifierTests.test_reconcile_single_page_and_normalization) ... FAIL
+test_reconcile_token_cycle_and_malformed_pages (test_verifier.ShipmentSyncVerifierTests.test_reconcile_token_cycle_and_malformed_pages) ... FAIL
+test_retryable_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_retryable_failure_releases_claim_for_retry) ... ERROR
+test_signature_precedence_over_status_and_time (test_verifier.ShipmentSyncVerifierTests.test_signature_precedence_over_status_and_time) ... FAIL
+test_signature_rejections (test_verifier.ShipmentSyncVerifierTests.test_signature_rejections) ... FAIL
+test_unknown_status_and_invalid_time_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_unknown_status_and_invalid_time_partial_failure) ... FAIL
+test_valid_callbacks_all_statuses_and_field_mapping (test_verifier.ShipmentSyncVerifierTests.test_valid_callbacks_all_statuses_and_field_mapping) ... FAIL
+
+======================================================================
+ERROR: test_malformed_json_and_invalid_fields_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_malformed_json_and_invalid_fields_partial_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 349, in test_malformed_json_and_invalid_fields_partial_failure
+    result = handler(
+             ^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 49, in handler
+    payload = json.loads(record["body"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 26 (char 25)
+
+======================================================================
+ERROR: test_missing_orders_configuration_and_none_context (test_verifier.ShipmentSyncVerifierTests.test_missing_orders_configuration_and_none_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1023, in test_missing_orders_configuration_and_none_context
+    result_missing = handler(
+                     ^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 66, in handler
+    response = orders.update_shipping(
+               ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'update_shipping'
+
+======================================================================
+ERROR: test_mixed_batch_counters_and_failure_lists (test_verifier.ShipmentSyncVerifierTests.test_mixed_batch_counters_and_failure_lists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 831, in test_mixed_batch_counters_and_failure_lists
+    result = handler(
+             ^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 49, in handler
+    payload = json.loads(record["body"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python>\Lib\json\decoder.py", line 354, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+======================================================================
+ERROR: test_orders_transport_and_malformed_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_transport_and_malformed_are_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 679, in test_orders_transport_and_malformed_are_retryable
+    result = handler(
+             ^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 66, in handler
+    response = orders.update_shipping(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\support.py", line 239, in update_shipping
+    result = self._behavior(tracking_no, status, occurred_at, provider_event_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\support.py", line 255, in behavior
+    raise item
+TimeoutError: orders timed out
+
+======================================================================
+ERROR: test_random_mixed_batches_match_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_mixed_batches_match_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1424, in test_random_mixed_batches_match_oracle
+    actual = handler(event, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 50, in handler
+    status = str(payload.get("status", "")).strip().lower()
+                 ^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+======================================================================
+ERROR: test_retryable_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_retryable_failure_releases_claim_for_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 538, in test_retryable_failure_releases_claim_for_retry
+    result_1 = handler(make_event(record), context)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\workspace\shipment_sync\handler.py", line 66, in handler
+    response = orders.update_shipping(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\support.py", line 239, in update_shipping
+    result = self._behavior(tracking_no, status, occurred_at, provider_event_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\verifier\support.py", line 255, in behavior
+    raise item
+RuntimeError: orders down
+
+======================================================================
+FAIL: test_already_exists_409_counts_success (test_verifier.ShipmentSyncVerifierTests.test_already_exists_409_counts_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 178, in test_already_exists_409_counts_success
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[268 chars]: []} != {'processed': 2, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []}
+- {'already_exists': 0,
+?                    ^
+
++ {'already_exists': 1,
+?                    ^
+
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'orders_failed',
+-                         'itemIdentifier': 'msg-409',
+-                         'provider_event_id': 'pe-409'},
+-                        {'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-200',
+-                         'provider_event_id': 'pe-200'}],
+-  'delivered': 0,
+?               ^
+
++  'delivered': 1,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 2,
+?            ^
+
++  'failed': 0,
+?            ^
+
+   'permanentItemFailures': [],
+-  'processed': 0,
+?               ^
+
++  'processed': 2,
+?               ^
+
+-  'retryable': 2}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_default_signing_secret_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_signing_secret_missing_or_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 979, in test_default_signing_secret_missing_or_none
+    self.assertEqual(result_c, expected_c)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[211 chars]h'}]}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 0,
+?            ^
+
++  'failed': 1,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-explicit-mismatch',
++                             'provider_event_id': 'pe-explicit-mismatch'}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_default_store_when_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_store_when_missing_or_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1057, in test_default_store_when_missing_or_none
+    self.assertEqual(handler(make_event(record_a), context_a), expected_second)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 1, 'fail[93 chars]: []}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+-  'duplicates': 0,
+?                ^
+
++  'duplicates': 1,
+?                ^
+
+   'failed': 0,
+   'permanentItemFailures': [],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_duplicate_across_calls (test_verifier.ShipmentSyncVerifierTests.test_duplicate_across_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 517, in test_duplicate_across_calls
+    self.assertEqual(result_2, expected_2)
+AssertionError: {'processed': 1, 'delivered': 0, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 1, 'fail[93 chars]: []}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+   'delivered': 0,
+-  'duplicates': 0,
+?                ^
+
++  'duplicates': 1,
+?                ^
+
+   'failed': 0,
+   'permanentItemFailures': [],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_duplicate_within_same_batch (test_verifier.ShipmentSyncVerifierTests.test_duplicate_within_same_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 472, in test_duplicate_within_same_batch
+    self.assertEqual(result, expected)
+AssertionError: {'pro[37 chars]es': 0, 'failed': 1, 'retryable': 1, 'already_[155 chars]: []} != {'pro[37 chars]es': 1, 'failed': 0, 'retryable': 0, 'already_[60 chars]: []}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-dup-2',
+-                         'provider_event_id': 'pe-dup-batch'}],
+   'delivered': 1,
+-  'duplicates': 0,
+?                ^
+
++  'duplicates': 1,
+?                ^
+
+-  'failed': 1,
+?            ^
+
++  'failed': 0,
+?            ^
+
+   'permanentItemFailures': [],
+   'processed': 1,
+-  'retryable': 1}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1006, in test_invalid_signing_secret_configuration
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[191 chars]ne}]}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 0,
+?            ^
+
++  'failed': 1,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signing_secret',
++                             'itemIdentifier': 'msg-bad-secret',
++                             'provider_event_id': None}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=123)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1006, in test_invalid_signing_secret_configuration
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[191 chars]ne}]}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 0,
+?            ^
+
++  'failed': 1,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signing_secret',
++                             'itemIdentifier': 'msg-bad-secret',
++                             'provider_event_id': None}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=b'secret')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1006, in test_invalid_signing_secret_configuration
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[191 chars]ne}]}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 0,
+?            ^
+
++  'failed': 1,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signing_secret',
++                             'itemIdentifier': 'msg-bad-secret',
++                             'provider_event_id': None}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) (secret=<object object at 0x0000027675FA89D0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1006, in test_invalid_signing_secret_configuration
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[191 chars]ne}]}
+  {'already_exists': 0,
+   'batchItemFailures': [],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 0,
+?            ^
+
++  'failed': 1,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signing_secret',
++                             'itemIdentifier': 'msg-bad-secret',
++                             'provider_event_id': None}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+   'retryable': 0}
+
+======================================================================
+FAIL: test_orders_429_and_5xx_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_429_and_5xx_are_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 633, in test_orders_429_and_5xx_are_retryable
+    self.assertEqual(result, expected)
+AssertionError: {'pro[159 chars]ders_failed', 'provider_event_id': 'pe-429'}, [200 chars]: []} != {'pro[159 chars]ders_rate_limited', 'provider_event_id': 'pe-4[218 chars]: []}
+  {'already_exists': 0,
+-  'batchItemFailures': [{'error': 'orders_failed',
+?                                          ^  ^
+
++  'batchItemFailures': [{'error': 'orders_rate_limited',
+?                                          ^ ++++ ^^^
+
+                          'itemIdentifier': 'msg-429',
+                          'provider_event_id': 'pe-429'},
+-                        {'error': 'orders_failed',
+?                                          ^^^^ ^
+
++                        {'error': 'orders_server_error',
+?                                          ^ ^^^^^^^^^^
+
+                          'itemIdentifier': 'msg-500',
+                          'provider_event_id': 'pe-500'},
+-                        {'error': 'orders_failed',
+?                                          ^^^^ ^
+
++                        {'error': 'orders_server_error',
+?                                          ^ ^^^^^^^^^^
+
+                          'itemIdentifier': 'msg-503',
+                          'provider_event_id': 'pe-503'}],
+   'delivered': 0,
+   'duplicates': 0,
+   'failed': 3,
+   'permanentItemFailures': [],
+   'processed': 0,
+   'retryable': 3}
+
+======================================================================
+FAIL: test_orders_other_4xx_are_permanent (test_verifier.ShipmentSyncVerifierTests.test_orders_other_4xx_are_permanent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 746, in test_orders_other_4xx_are_permanent
+    self.assertEqual(result, expected)
+AssertionError: {'pro[66 chars]le': 3, 'already_exists': 0, 'batchItemFailure[293 chars]: []} != {'pro[66 chars]le': 0, 'already_exists': 0, 'batchItemFailure[299 chars]2'}]}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'orders_failed',
+-                         'itemIdentifier': 'msg-400',
+-                         'provider_event_id': 'pe-400'},
+-                        {'error': 'orders_failed',
+-                         'itemIdentifier': 'msg-404',
+-                         'provider_event_id': 'pe-404'},
+-                        {'error': 'orders_failed',
+-                         'itemIdentifier': 'msg-422',
+-                         'provider_event_id': 'pe-422'}],
+   'delivered': 0,
+   'duplicates': 0,
+   'failed': 3,
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'orders_rejected',
++                             'itemIdentifier': 'msg-400',
++                             'provider_event_id': 'pe-400'},
++                            {'error': 'orders_rejected',
++                             'itemIdentifier': 'msg-404',
++                             'provider_event_id': 'pe-404'},
++                            {'error': 'orders_rejected',
++                             'itemIdentifier': 'msg-422',
++                             'provider_event_id': 'pe-422'}],
+   'processed': 0,
+-  'retryable': 3}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_permanent_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_permanent_failure_releases_claim_for_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 576, in test_permanent_failure_releases_claim_for_retry
+    self.assertEqual(result_1, expected_1)
+AssertionError: {'pro[66 chars]le': 1, 'already_exists': 0, 'batchItemFailure[119 chars]: []} != {'pro[66 chars]le': 0, 'already_exists': 0, 'batchItemFailure[121 chars]m'}]}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'orders_failed',
+-                         'itemIdentifier': 'msg-perm',
+-                         'provider_event_id': 'pe-perm'}],
+   'delivered': 0,
+   'duplicates': 0,
+   'failed': 1,
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'orders_rejected',
++                             'itemIdentifier': 'msg-perm',
++                             'provider_event_id': 'pe-perm'}],
+   'processed': 0,
+-  'retryable': 1}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_random_reconcile_pagination_matches_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_reconcile_pagination_matches_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1488, in test_random_reconcile_pagination_matches_oracle
+    self.assertEqual(
+AssertionError: {'pages': 1, 'count': 4, 'status_counts': {'PENDING[87 chars]001'} != {'pages': 6, 'count': 20, 'status_counts': {'pendin[122 chars]001'}
+- {'count': 4,
+?           ^
+
++ {'count': 20,
+?           ^^
+
+-  'pages': 1,
+?           ^
+
++  'pages': 6,
+?           ^
+
+-  'status_counts': {'DELIVERED': 1,
+-                    'OUT_FOR_DELIVERY': 1,
+-                    'PENDING': 1,
++  'status_counts': {'delivered': 4,
++                    'exception': 2,
++                    'in_transit': 4,
++                    'out_for_delivery': 3,
+-                    'pending': 1},
+?                               ^^
+
++                    'pending': 5,
+?                               ^
+
++                    'returned': 2},
+   'tracking_no': 'SF-RANDOM-0001'}
+
+======================================================================
+FAIL: test_reconcile_carrier_exception_propagates (test_verifier.ShipmentSyncVerifierTests.test_reconcile_carrier_exception_propagates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1302, in test_reconcile_carrier_exception_propagates
+    with self.assertRaises(PageTwoBoom) as caught_2:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PageTwoBoom not raised
+
+======================================================================
+FAIL: test_reconcile_default_page_size_and_context_validation (test_verifier.ShipmentSyncVerifierTests.test_reconcile_default_page_size_and_context_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1129, in test_reconcile_default_page_size_and_context_validation
+    self.assertEqual(carrier.calls[0]["page_size"], 50)
+AssertionError: None != 50
+
+======================================================================
+FAIL: test_reconcile_multi_page_follows_tokens (test_verifier.ShipmentSyncVerifierTests.test_reconcile_multi_page_follows_tokens)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1208, in test_reconcile_multi_page_follows_tokens
+    self.assertEqual(
+AssertionError: {'pages': 1, 'count': 2, 'status_counts': {'in_tran[54 chars]LTI'} != {'pages': 3, 'count': 6, 'status_counts': {'in_tran[86 chars]LTI'}
+- {'count': 2,
+?           ^
+
++ {'count': 6,
+?           ^
+
+-  'pages': 1,
+?           ^
+
++  'pages': 3,
+?           ^
+
+-  'status_counts': {'in_transit': 1, 'out_for_delivery': 1},
++  'status_counts': {'delivered': 2,
++                    'exception': 1,
++                    'in_transit': 2,
++                    'out_for_delivery': 1},
+   'tracking_no': 'SF-MULTI'}
+
+======================================================================
+FAIL: test_reconcile_single_page_and_normalization (test_verifier.ShipmentSyncVerifierTests.test_reconcile_single_page_and_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1097, in test_reconcile_single_page_and_normalization
+    self.assertEqual(
+AssertionError: {'pag[34 chars]': {' In_Transit ': 1, 'DELIVERED': 1, 'Pendin[48 chars]N-1'} != {'pag[34 chars]': {'in_transit': 1, 'delivered': 2, 'pending'[29 chars]N-1'}
+  {'count': 4,
+   'pages': 1,
++  'status_counts': {'delivered': 2, 'in_transit': 1, 'pending': 1},
+-  'status_counts': {' In_Transit ': 1,
+-                    'DELIVERED': 1,
+-                    'Pending': 1,
+-                    'delivered ': 1},
+   'tracking_no': 'SF-RECON-1'}
+
+======================================================================
+FAIL: test_reconcile_token_cycle_and_malformed_pages (test_verifier.ShipmentSyncVerifierTests.test_reconcile_token_cycle_and_malformed_pages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 1241, in test_reconcile_token_cycle_and_malformed_pages
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_signature_precedence_over_status_and_time (test_verifier.ShipmentSyncVerifierTests.test_signature_precedence_over_status_and_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 295, in test_signature_precedence_over_status_and_time
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[281 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[378 chars]3'}]}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-prec-1',
+-                         'provider_event_id': 'pe-prec-1'},
+-                        {'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-prec-3',
+-                         'provider_event_id': 'pe-prec-3'}],
+-  'delivered': 1,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 2,
+?            ^
+
++  'failed': 3,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-prec-1',
++                             'provider_event_id': 'pe-prec-1'},
++                            {'error': 'invalid_field',
++                             'itemIdentifier': 'msg-prec-2',
++                             'provider_event_id': 'pe-prec-2'},
++                            {'error': 'unknown_status',
++                             'itemIdentifier': 'msg-prec-3',
++                             'provider_event_id': 'pe-prec-3'}],
+-  'processed': 1,
+?               ^
+
++  'processed': 0,
+?               ^
+
+-  'retryable': 2}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_signature_rejections (test_verifier.ShipmentSyncVerifierTests.test_signature_rejections)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 252, in test_signature_rejections
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 5, 'delivered': 5, 'duplicates': 0, 'fail[191 chars]: []} != {'processed': 0, 'delivered': 0, 'duplicates': 0, 'fail[701 chars]6'}]}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-sig-tampered',
+-                         'provider_event_id': 'pe-sig-4'}],
+-  'delivered': 5,
+?               ^
+
++  'delivered': 0,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 1,
+?            ^
+
++  'failed': 6,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-missing',
++                             'provider_event_id': 'pe-sig-1'},
++                            {'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-wrong',
++                             'provider_event_id': 'pe-sig-2'},
++                            {'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-nonstring',
++                             'provider_event_id': 'pe-sig-3'},
++                            {'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-tampered',
++                             'provider_event_id': 'pe-sig-4'},
++                            {'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-short',
++                             'provider_event_id': 'pe-sig-5'},
++                            {'error': 'invalid_signature',
++                             'itemIdentifier': 'msg-sig-nonhex',
++                             'provider_event_id': 'pe-sig-6'}],
+-  'processed': 5,
+?               ^
+
++  'processed': 0,
+?               ^
+
+-  'retryable': 1}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_unknown_status_and_invalid_time_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_unknown_status_and_invalid_time_partial_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 438, in test_unknown_status_and_invalid_time_partial_failure
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 4, 'delivered': 4, 'duplicates': 0, 'fail[293 chars]: []} != {'processed': 1, 'delivered': 1, 'duplicates': 0, 'fail[599 chars]y'}]}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-unknown-1',
+-                         'provider_event_id': 'pe-unknown-1'},
+-                        {'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-unknown-2',
+-                         'provider_event_id': 'pe-unknown-2'}],
+-  'delivered': 4,
+?               ^
+
++  'delivered': 1,
+?               ^
+
+   'duplicates': 0,
+-  'failed': 2,
+?            ^
+
++  'failed': 5,
+?            ^
+
+-  'permanentItemFailures': [],
++  'permanentItemFailures': [{'error': 'unknown_status',
++                             'itemIdentifier': 'msg-unknown-1',
++                             'provider_event_id': 'pe-unknown-1'},
++                            {'error': 'unknown_status',
++                             'itemIdentifier': 'msg-unknown-2',
++                             'provider_event_id': 'pe-unknown-2'},
++                            {'error': 'invalid_occurred_at',
++                             'itemIdentifier': 'msg-naive',
++                             'provider_event_id': 'pe-naive'},
++                            {'error': 'invalid_occurred_at',
++                             'itemIdentifier': 'msg-garbage',
++                             'provider_event_id': 'pe-garbage'},
++                            {'error': 'invalid_occurred_at',
++                             'itemIdentifier': 'msg-date-only',
++                             'provider_event_id': 'pe-date-only'}],
+-  'processed': 4,
+?               ^
+
++  'processed': 1,
+?               ^
+
+-  'retryable': 2}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+======================================================================
+FAIL: test_valid_callbacks_all_statuses_and_field_mapping (test_verifier.ShipmentSyncVerifierTests.test_valid_callbacks_all_statuses_and_field_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\verifier\test_verifier.py", line 119, in test_valid_callbacks_all_statuses_and_field_mapping
+    self.assertEqual(result, expected)
+AssertionError: {'processed': 2, 'delivered': 1, 'duplicates': 0, 'fail[261 chars]: []} != {'processed': 4, 'delivered': 1, 'duplicates': 0, 'fail[93 chars]: []}
+  {'already_exists': 0,
++  'batchItemFailures': [],
+-  'batchItemFailures': [{'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-2',
+-                         'provider_event_id': 'pe-2'},
+-                        {'error': 'unknown_status',
+-                         'itemIdentifier': 'msg-3',
+-                         'provider_event_id': 'pe-3'}],
+   'delivered': 1,
+   'duplicates': 0,
+-  'failed': 2,
+?            ^
+
++  'failed': 0,
+?            ^
+
+   'permanentItemFailures': [],
+-  'processed': 2,
+?               ^
+
++  'processed': 4,
+?               ^
+
+-  'retryable': 2}
+?               ^
+
++  'retryable': 0}
+?               ^
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.016s
+
+FAILED (failures=22, errors=6)
+--- end of output ---
+
+=== [3/4] solution verifier ===
+command: <python> verifier/run.py --target solution
+expected exit code: 0
+actual exit code: 0
+result: PASS
+--- captured stdout+stderr ---
+[verifier] target: <repo>\solution
+[verifier] python: <python>
+[verifier] command: <python> -m unittest discover -s <repo>\verifier -t <repo>\verifier -p test_verifier.py -v
+test_already_exists_409_counts_success (test_verifier.ShipmentSyncVerifierTests.test_already_exists_409_counts_success) ... ok
+test_default_signing_secret_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_signing_secret_missing_or_none) ... ok
+test_default_store_when_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_store_when_missing_or_none) ... ok
+test_duplicate_across_calls (test_verifier.ShipmentSyncVerifierTests.test_duplicate_across_calls) ... ok
+test_duplicate_within_same_batch (test_verifier.ShipmentSyncVerifierTests.test_duplicate_within_same_batch) ... ok
+test_empty_batch (test_verifier.ShipmentSyncVerifierTests.test_empty_batch) ... ok
+test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) ... ok
+test_malformed_json_and_invalid_fields_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_malformed_json_and_invalid_fields_partial_failure) ... ok
+test_missing_orders_configuration_and_none_context (test_verifier.ShipmentSyncVerifierTests.test_missing_orders_configuration_and_none_context) ... ok
+test_mixed_batch_counters_and_failure_lists (test_verifier.ShipmentSyncVerifierTests.test_mixed_batch_counters_and_failure_lists) ... ok
+test_orders_429_and_5xx_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_429_and_5xx_are_retryable) ... ok
+test_orders_other_4xx_are_permanent (test_verifier.ShipmentSyncVerifierTests.test_orders_other_4xx_are_permanent) ... ok
+test_orders_transport_and_malformed_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_transport_and_malformed_are_retryable) ... ok
+test_permanent_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_permanent_failure_releases_claim_for_retry) ... ok
+test_random_mixed_batches_match_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_mixed_batches_match_oracle) ... ok
+test_random_reconcile_pagination_matches_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_reconcile_pagination_matches_oracle) ... ok
+test_reconcile_carrier_exception_propagates (test_verifier.ShipmentSyncVerifierTests.test_reconcile_carrier_exception_propagates) ... ok
+test_reconcile_default_page_size_and_context_validation (test_verifier.ShipmentSyncVerifierTests.test_reconcile_default_page_size_and_context_validation) ... ok
+test_reconcile_multi_page_follows_tokens (test_verifier.ShipmentSyncVerifierTests.test_reconcile_multi_page_follows_tokens) ... ok
+test_reconcile_single_page_and_normalization (test_verifier.ShipmentSyncVerifierTests.test_reconcile_single_page_and_normalization) ... ok
+test_reconcile_token_cycle_and_malformed_pages (test_verifier.ShipmentSyncVerifierTests.test_reconcile_token_cycle_and_malformed_pages) ... ok
+test_retryable_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_retryable_failure_releases_claim_for_retry) ... ok
+test_signature_precedence_over_status_and_time (test_verifier.ShipmentSyncVerifierTests.test_signature_precedence_over_status_and_time) ... ok
+test_signature_rejections (test_verifier.ShipmentSyncVerifierTests.test_signature_rejections) ... ok
+test_unknown_status_and_invalid_time_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_unknown_status_and_invalid_time_partial_failure) ... ok
+test_valid_callbacks_all_statuses_and_field_mapping (test_verifier.ShipmentSyncVerifierTests.test_valid_callbacks_all_statuses_and_field_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.006s
+
+OK
+--- end of output ---
+
+=== [4/4] alt_solution verifier ===
+command: <python> verifier/run.py --target verifier/alt_solution
+expected exit code: 0
+actual exit code: 0
+result: PASS
+--- captured stdout+stderr ---
+[verifier] target: <repo>\verifier\alt_solution
+[verifier] python: <python>
+[verifier] command: <python> -m unittest discover -s <repo>\verifier -t <repo>\verifier -p test_verifier.py -v
+test_already_exists_409_counts_success (test_verifier.ShipmentSyncVerifierTests.test_already_exists_409_counts_success) ... ok
+test_default_signing_secret_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_signing_secret_missing_or_none) ... ok
+test_default_store_when_missing_or_none (test_verifier.ShipmentSyncVerifierTests.test_default_store_when_missing_or_none) ... ok
+test_duplicate_across_calls (test_verifier.ShipmentSyncVerifierTests.test_duplicate_across_calls) ... ok
+test_duplicate_within_same_batch (test_verifier.ShipmentSyncVerifierTests.test_duplicate_within_same_batch) ... ok
+test_empty_batch (test_verifier.ShipmentSyncVerifierTests.test_empty_batch) ... ok
+test_invalid_signing_secret_configuration (test_verifier.ShipmentSyncVerifierTests.test_invalid_signing_secret_configuration) ... ok
+test_malformed_json_and_invalid_fields_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_malformed_json_and_invalid_fields_partial_failure) ... ok
+test_missing_orders_configuration_and_none_context (test_verifier.ShipmentSyncVerifierTests.test_missing_orders_configuration_and_none_context) ... ok
+test_mixed_batch_counters_and_failure_lists (test_verifier.ShipmentSyncVerifierTests.test_mixed_batch_counters_and_failure_lists) ... ok
+test_orders_429_and_5xx_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_429_and_5xx_are_retryable) ... ok
+test_orders_other_4xx_are_permanent (test_verifier.ShipmentSyncVerifierTests.test_orders_other_4xx_are_permanent) ... ok
+test_orders_transport_and_malformed_are_retryable (test_verifier.ShipmentSyncVerifierTests.test_orders_transport_and_malformed_are_retryable) ... ok
+test_permanent_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_permanent_failure_releases_claim_for_retry) ... ok
+test_random_mixed_batches_match_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_mixed_batches_match_oracle) ... ok
+test_random_reconcile_pagination_matches_oracle (test_verifier.ShipmentSyncVerifierTests.test_random_reconcile_pagination_matches_oracle) ... ok
+test_reconcile_carrier_exception_propagates (test_verifier.ShipmentSyncVerifierTests.test_reconcile_carrier_exception_propagates) ... ok
+test_reconcile_default_page_size_and_context_validation (test_verifier.ShipmentSyncVerifierTests.test_reconcile_default_page_size_and_context_validation) ... ok
+test_reconcile_multi_page_follows_tokens (test_verifier.ShipmentSyncVerifierTests.test_reconcile_multi_page_follows_tokens) ... ok
+test_reconcile_single_page_and_normalization (test_verifier.ShipmentSyncVerifierTests.test_reconcile_single_page_and_normalization) ... ok
+test_reconcile_token_cycle_and_malformed_pages (test_verifier.ShipmentSyncVerifierTests.test_reconcile_token_cycle_and_malformed_pages) ... ok
+test_retryable_failure_releases_claim_for_retry (test_verifier.ShipmentSyncVerifierTests.test_retryable_failure_releases_claim_for_retry) ... ok
+test_signature_precedence_over_status_and_time (test_verifier.ShipmentSyncVerifierTests.test_signature_precedence_over_status_and_time) ... ok
+test_signature_rejections (test_verifier.ShipmentSyncVerifierTests.test_signature_rejections) ... ok
+test_unknown_status_and_invalid_time_partial_failure (test_verifier.ShipmentSyncVerifierTests.test_unknown_status_and_invalid_time_partial_failure) ... ok
+test_valid_callbacks_all_statuses_and_field_mapping (test_verifier.ShipmentSyncVerifierTests.test_valid_callbacks_all_statuses_and_field_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.005s
+
+OK
+--- end of output ---
+
+=== summary ===
+PASS | tests=7 | exit=0 (expected 0) | workspace basic tests
+PASS | tests=26 | exit=1 (expected 1) | workspace verifier (legacy expected to fail)
+PASS | tests=26 | exit=0 (expected 0) | solution verifier
+PASS | tests=26 | exit=0 (expected 0) | alt_solution verifier
+overall: PASS (4/4)
+[exit code: 0]

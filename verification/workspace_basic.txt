@@ -1,0 +1,15 @@
+$ <python> -m unittest discover -s workspace/tests -t workspace -v
+[cwd: <repo>]
+test_callback_response_structure (tests.test_basic.ShipmentSyncBasicTests.test_callback_response_structure) ... ok
+test_default_signing_secret_when_context_omits_it (tests.test_basic.ShipmentSyncBasicTests.test_default_signing_secret_when_context_omits_it) ... ok
+test_delivered_callback_updates_orders (tests.test_basic.ShipmentSyncBasicTests.test_delivered_callback_updates_orders) ... ok
+test_empty_batch_returns_zero_counters (tests.test_basic.ShipmentSyncBasicTests.test_empty_batch_returns_zero_counters) ... ok
+test_empty_batch_without_context (tests.test_basic.ShipmentSyncBasicTests.test_empty_batch_without_context) ... ok
+test_multiple_callbacks_preserve_order (tests.test_basic.ShipmentSyncBasicTests.test_multiple_callbacks_preserve_order) ... ok
+test_reconcile_single_page_summary (tests.test_basic.ShipmentSyncBasicTests.test_reconcile_single_page_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+[exit code: 0]
